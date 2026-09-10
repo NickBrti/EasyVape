@@ -1,0 +1,7 @@
+TEST EASY VAPE 6.0 BUILD 6002
+
+OK - javascript_syntax
+OK - delete_button
+OK - trash_restore
+OK - active_atom_handling
+OK - build_6002

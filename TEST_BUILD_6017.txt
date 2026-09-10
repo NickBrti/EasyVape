@@ -1,0 +1,26 @@
+TEST EASY VAPE 6.0 BUILD 6017
+
+OK - Sintassi JavaScript
+OK - Build 6017
+OK - Navigazione rapida indipendente
+OK - Lettura puff
+OK - Tank
+OK - Coil
+OK - Batteria
+OK - Flacone
+OK - Promemoria
+OK - Backup
+OK - Target puff
+OK - Target tank
+OK - Target coil
+OK - Target batteria
+OK - Target flacone
+OK - Target promemoria
+OK - Target backup
+OK - SetTab resiliente
+OK - Dashboard non duplica
+OK - Media puff/ora preservata
+OK - Durata giorni+ore preservata
+OK - Fix Puff eveningDT preservato
+OK - Avvio Altro preservato
+OK - Cache 6017

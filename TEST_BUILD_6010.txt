@@ -1,0 +1,19 @@
+TEST EASY VAPE 6.0 BUILD 6010
+
+OK - Sintassi JavaScript
+OK - Build 6010
+OK - Puff non usa renderLine
+OK - Puff e Tank usano renderBars
+OK - Renderer 6009 errato rimosso
+OK - Una lettura = una barra
+OK - Etichette duplicate distinguibili
+OK - Barre larghezza identica
+OK - Grafico orizzontalmente esteso
+OK - Scroll all'ultima barra
+OK - Scroll dopo layout
+OK - Fullscreen sull'ultimo dato
+OK - Cache bust app.js
+OK - Cache bust CSS
+OK - Tank esclusi dal totale puff
+OK - Giorno svapo 05:00 mantenuto
+OK - Flexy Air: 7 record = 7 barre

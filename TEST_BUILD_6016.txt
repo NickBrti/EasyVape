@@ -1,0 +1,20 @@
+TEST EASY VAPE 6.0 BUILD 6016
+
+OK - Sintassi JavaScript
+OK - Build 6016
+OK - Helper durata giorni+ore
+OK - Helper record durata
+OK - Puff usa durata reale
+OK - Media puff/ora
+OK - Giorno precedente
+OK - Grafico storico media oraria
+OK - Formula puff sera-mattina
+OK - Ore effettive
+OK - Dashboard mostra media
+OK - Dashboard mostra ore rilevate
+OK - Grafico verticale
+OK - Grafico apre ultimo valore
+OK - Fix eveningDT preservato
+OK - 08:30 preservato
+OK - Avvio Altro preservato
+OK - Cache bust 6016

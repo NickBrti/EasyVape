@@ -1,0 +1,15 @@
+TEST EASY VAPE 6.0 BUILD 6014
+
+OK - Sintassi JavaScript
+OK - Build 6014
+OK - Calcolo giorni
+OK - Coil chiusura
+OK - Batteria chiusura
+OK - Tank chiusura
+OK - Flacone durata
+OK - Archivio cicli
+OK - Archivio tank
+OK - Puff 1 giorno
+OK - 08:30 preservato
+OK - Avvio Altro preservato
+OK - Cache 6014

@@ -1,0 +1,22 @@
+TEST EASY VAPE 6.0 BUILD 6022
+
+OK - Sintassi JavaScript
+OK - Build 6022
+OK - Tutti i grafici cercati
+OK - Puff/ora incluso
+OK - Charts Pro inclusi
+OK - Stats inclusi
+OK - Retry fino a 1.6s
+OK - Cambio tab
+OK - Quick actions
+OK - RenderAll
+OK - Puff/hour renderer
+OK - Stats bar renderer
+OK - Observer
+OK - Observer installato
+OK - Riapertura app
+OK - Rotazione/ridimensionamento
+OK - Fix Puff preservato
+OK - Media puff/ora preservata
+OK - Continuità preservata
+OK - Cache 6022

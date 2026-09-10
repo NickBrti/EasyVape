@@ -1,0 +1,20 @@
+TEST EASY VAPE 6.0 BUILD 6012
+
+OK - Sintassi JavaScript
+OK - Build 6012
+OK - Avvio stato Altro
+OK - Init apre Altro
+OK - Index Altro attivo
+OK - Helper continuità
+OK - Coil chiusura -> apertura
+OK - Batteria chiusura -> apertura
+OK - Tank chiusura -> apertura
+OK - Flacone chiusura -> apertura
+OK - Puff finale -> nuovo iniziale
+OK - Puff data nuova non riusa la chiusura
+OK - Persistenza coil nuova
+OK - Persistenza batteria nuova
+OK - Persistenza tank nuovo
+OK - Persistenza flacone nuovo
+OK - Cache bust 6012
+OK - Regola giorno svapo 05:00 invariata

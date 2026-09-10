@@ -1,0 +1,22 @@
+{
+  "name": "Easy Vape 6.0",
+  "short_name": "Easy Vape 6",
+  "start_url": "./index.html?v=6022",
+  "display": "standalone",
+  "background_color": "#020706",
+  "theme_color": "#020706",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "id": "./easy-vape-6",
+  "version": "6.0.22"
+}

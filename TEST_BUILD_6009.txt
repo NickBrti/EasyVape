@@ -1,0 +1,14 @@
+TEST EASY VAPE 6.0 BUILD 6009
+
+OK - Sintassi JavaScript
+OK - Build 6009
+OK - Una barra per lettura
+OK - Barre verticali
+OK - Larghezza fissa
+OK - Scorrimento orizzontale
+OK - Apertura ultimo valore
+OK - Filtro atom statistiche mantenuto
+OK - Regola giorno svapo mantenuta
+OK - Tank esclusi dai puff
+OK - Migrazione mantenuta
+OK - Flexy Air: 7 letture = 7 barre

@@ -1,0 +1,23 @@
+TEST EASY VAPE 6.0 BUILD 6019
+
+OK - Sintassi JavaScript
+OK - Build 6019
+OK - localDateTimeValue definita
+OK - vapingDayKey definita
+OK - Smoke test helper
+OK - savePuff usa eDT
+OK - saveMorningPuff disponibile
+OK - savePuff disponibile
+OK - Tank save functions
+OK - Bottle save functions
+OK - Coil save functions
+OK - Battery save functions
+OK - Recipe/refill save functions
+OK - Atom/reminder/purchase save functions
+OK - Media puff/ora preservata
+OK - Grafico retroattivo preservato
+OK - Durata giorni+ore preservata
+OK - Regola 05:00 preservata
+OK - 08:30 preservato
+OK - Cache bust 6019
+OK - Nessun problema audit target

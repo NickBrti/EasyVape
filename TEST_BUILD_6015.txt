@@ -1,0 +1,33 @@
+TEST EASY VAPE 6.0 BUILD 6015
+
+OK - Sintassi JavaScript
+OK - Build 6015
+OK - Funzione saveMorningPuff presente
+OK - Funzione savePuff presente
+OK - Funzione saveTankStart presente
+OK - Funzione saveTank presente
+OK - Funzione saveBottlePartial presente
+OK - Funzione prepareCloseBottle presente
+OK - Funzione saveBottle presente
+OK - Funzione saveCoilNew presente
+OK - Funzione closeCoil presente
+OK - Funzione saveBatteryCharged presente
+OK - Funzione closeBattery presente
+OK - Funzione saveRecipe presente
+OK - Funzione saveRefill presente
+OK - Funzione saveAtom presente
+OK - Funzione saveReminder presente
+OK - Nessun eveningDT residuo nel salvataggio puff
+OK - savePuff usa eDT definito
+OK - Continuità Puff 08:30 preservata
+OK - Coil: chiusura usa variabili locali definite
+OK - Batteria: chiusura usa variabili locali definite
+OK - Tank: chiusura usa edt/ep definiti
+OK - Flacone: chiusura usa endDT/endPuffs definiti
+OK - Salvataggio ricetta presente
+OK - Salvataggio rabbocco presente
+OK - Salvataggio atomizzatore presente
+OK - Avvio su Altro preservato
+OK - Regola giorno svapo 05:00 preservata
+OK - Durata giorni preservata
+OK - Cache bust 6015

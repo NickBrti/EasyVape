@@ -1,0 +1,8 @@
+TEST EASY VAPE 6.0 BUILD 6004
+
+OK - javascript_syntax
+OK - partial_button
+OK - partial_function
+OK - partial_storage
+OK - partial_restore
+OK - build_6004

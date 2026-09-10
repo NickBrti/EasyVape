@@ -1,0 +1,20 @@
+TEST EASY VAPE 6.0 BUILD 6020
+
+OK - Sintassi JavaScript
+OK - Build 6020
+OK - Puff chiusura -> nuova apertura
+OK - Puff nuova apertura ore 08:30
+OK - Coil chiusura -> nuova apertura
+OK - Batteria chiusura -> nuova apertura
+OK - Tank chiusura -> nuova apertura
+OK - Flacone chiusura -> nuova apertura
+OK - Campi finali coil azzerati
+OK - Campi finali batteria azzerati
+OK - Campi finali tank azzerati
+OK - Persistenza coil successiva
+OK - Persistenza batteria successiva
+OK - Media puff/ora preservata
+OK - Grafico puff/ora preservato
+OK - Durata giorni+ore preservata
+OK - Avvio Altro preservato
+OK - Cache 6020

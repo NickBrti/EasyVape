@@ -1,0 +1,12 @@
+TEST EASY VAPE 6.0 BUILD 6007
+
+OK - Sintassi JavaScript
+OK - Build 6007
+OK - Grafico da record reali
+OK - Nessun byDay nei grafici puff
+OK - Filtro usa rawDate
+OK - Messaggio senza zeri artificiali
+OK - Migrazione storica mantenuta
+OK - Autosave universale mantenuto
+OK - Flacone parziale mantenuto
+OK - 4 record = 4 punti, nessuno zero

@@ -1,0 +1,6 @@
+TEST COMPLETATO
+25 tank simulati
+25 barre effettivamente generate
+Tutto lo storico verificato
+Raggruppamento settimanale verificato
+Raggruppamento mensile verificato

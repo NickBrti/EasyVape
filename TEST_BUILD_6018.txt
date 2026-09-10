@@ -1,0 +1,21 @@
+TEST EASY VAPE 6.0 BUILD 6018
+
+OK - Sintassi JavaScript
+OK - Build 6018
+OK - Errore specifico eveningDT eliminato
+OK - savePuff usa eDT
+OK - Media giorno corrente
+OK - Vecchio giorno precedente rimosso
+OK - Formula puff/ora corretta
+OK - Ore effettive
+OK - Grafico subito sotto Puff
+OK - Retroattivo da storico
+OK - Esclude zeri
+OK - Grafico Dashboard rimosso
+OK - Render sezione Puff attivo
+OK - 08:30 preservato
+OK - Regola 05:00 preservata
+OK - Avvio Altro preservato
+OK - Azioni rapide preservate
+OK - Durata giorni+ore preservata
+OK - Cache 6018

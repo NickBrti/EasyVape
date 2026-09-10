@@ -1,0 +1,10 @@
+TEST EASY VAPE 6.0 BUILD 6001
+
+OK - build_visible
+OK - cache_version
+OK - atom_rename
+OK - global_bottle
+OK - fullscreen
+OK - analysis
+OK - thin_bars
+OK - javascript_syntax

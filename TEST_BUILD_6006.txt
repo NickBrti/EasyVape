@@ -1,0 +1,16 @@
+TEST EASY VAPE 6.0 BUILD 6006
+
+OK - Sintassi JavaScript
+OK - Build 6006
+OK - Giorno lettura canonico
+OK - Migrazione storica
+OK - Riparazione dopo backup
+OK - Riparazione prima apertura
+OK - Grafici su giorno canonico
+OK - Controllo integrità corregge date
+OK - Pulsante riparazione manuale
+OK - Autosave universale mantenuto
+OK - Flacone parziale mantenuto
+OK - 29/07 00:55 -> 28/07
+OK - 25/07 08:27 -> 25/07
+OK - 10/07 00:44 -> 09/07

@@ -1,0 +1,10 @@
+TEST EASY VAPE 6.0 BUILD 6013
+
+OK - Sintassi JavaScript
+OK - Build 6013
+OK - Orario automatico 08:30
+OK - Valore finale puff riportato
+OK - Data mattina automatica
+OK - Regola 05:00 preservata
+OK - Avvio su Altro preservato
+OK - Cache bust 6013

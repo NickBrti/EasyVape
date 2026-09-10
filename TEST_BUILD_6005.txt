@@ -1,0 +1,13 @@
+TEST EASY VAPE 6.0 BUILD 6005
+
+OK - Sintassi JavaScript
+OK - Build 6005
+OK - Autosave universale
+OK - Tutti i campi compilabili
+OK - Checkbox e radio
+OK - Select multiple
+OK - Salvataggio alla chiusura
+OK - Salvataggio cambio app
+OK - Recupero automatico
+OK - Indicatore bozza
+OK - Flacone parziale mantenuto

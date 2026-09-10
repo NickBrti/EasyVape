@@ -1,0 +1,15 @@
+TEST EASY VAPE 6.0 BUILD 6008
+
+OK - Sintassi JavaScript
+OK - Build 6008
+OK - Filtro statistiche separato
+OK - Selettore non modifica state.atomId
+OK - Default tutti gli atomizzatori
+OK - Un punto per giorno
+OK - Nessun giorno artificiale
+OK - Dettaglio usa giorno svapo
+OK - Migrazione mantenuta
+OK - Autosave mantenuto
+OK - 25 luglio unico = 209
+OK - 28 luglio unico = 208
+OK - Nessun doppio punto

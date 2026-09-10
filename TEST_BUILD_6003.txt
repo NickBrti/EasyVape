@@ -1,0 +1,7 @@
+TEST EASY VAPE 6.0 BUILD 6003
+
+OK - javascript_syntax
+OK - control_center_handler
+OK - button_binding
+OK - quick_action_colors
+OK - build_6003

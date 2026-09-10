@@ -1,0 +1,19 @@
+TEST EASY VAPE 6.0 BUILD 6011
+
+OK - Sintassi JavaScript
+OK - Build 6011
+OK - Archivio puff usa formato italiano
+OK - Archivio puff mostra orari italiani
+OK - Archivio coil mostra date italiane
+OK - Archivio batterie mostra date italiane
+OK - Archivio liquidi usa formato italiano
+OK - Archivio tank mostra giorno svapo italiano
+OK - Ricette non usano toLocaleString
+OK - Validatore letture complete
+OK - Grafico esclude bozze
+OK - Grafico esclude valori zero
+OK - Raggruppamenti escludono zero
+OK - Regola giorno svapo 05:00 mantenuta
+OK - Tank non entra nei puff
+OK - Cache bust 6011
+OK - Test funzionale: nessuna barra zero
