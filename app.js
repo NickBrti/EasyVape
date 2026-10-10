@@ -1,4 +1,5 @@
 
+let easyVapeRestoreInProgress=false;
 const $=id=>document.getElementById(id);
 const store={get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},set(k,v){localStorage.setItem(k,JSON.stringify(v))},remove(k){localStorage.removeItem(k)}};
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -275,7 +276,7 @@ function installChartLatestObserver(){
   window.__easyVapeChartLatestObserver.observe(document.body,{childList:true,subtree:true});
 }
 
-function init(){document.querySelectorAll(".tabbar button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));$("themeToggle").onclick=()=>{document.body.classList.toggle("light");localStorage.setItem("theme",document.body.classList.contains("light")?"light":"dark");queueAllChartsToLatest()};if(localStorage.getItem("theme")==="light")document.body.classList.add("light");state.aromas=store.get("liquidState",{}).aromas||[{name:"Aroma 1",mode:"pct",pct:10,ml:10,pg:100,density:1.04}];const a=atoms();if(a.length)state.atomId=a[0].id;buildAll();setTab("altro");installChartLatestObserver();queueAllChartsToLatest()}
+function init(){document.querySelectorAll(".tabbar button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));$("themeToggle").onclick=()=>{document.body.classList.toggle("light");localStorage.setItem("theme",document.body.classList.contains("light")?"light":"dark");queueAllChartsToLatest()};if(localStorage.getItem("theme")==="light")document.body.classList.add("light");state.aromas=store.get("liquidState",{}).aromas||[{name:"Aroma 1",mode:"pct",pct:10,ml:10,pg:100,density:1.04}];const a=atoms();if(a.length)state.atomId=a[0].id;buildAll();setTab("altro");restoreStartupPartials();installChartLatestObserver();queueAllChartsToLatest()}
 function setTab(t){
   activateTabWithoutRender(t);
   try{renderAll()}catch(err){console.error("Errore renderAll durante cambio scheda:",err)}
@@ -694,22 +695,9 @@ function verifyCurrentBackupState(){
 }
 
 function professionalBackupPayload(){
-  const m=dbMetrics();
-  return {
-    app:"Easy Vape",
-    version:"5.0 Stable",
-    exportedAt:new Date().toISOString(),
-    metrics:m,
-    integrity:store.get("lastIntegrityReport",{}),
-    atoms:atoms(),
-    recipes:store.get("recipes",[]),
-    liquidState:store.get("liquidState",null),
-    reminders:reminders(),
-    purchases:typeof purchases==="function"?purchases():[],
-    partials:store.get("partials",{}),
-    formState:store.get("formState",{})
-  };
+  return getBackupPayload();
 }
+
 function downloadProfessionalBackup(){
   runIntegrityCheck(true);
   const payload=professionalBackupPayload();
@@ -1338,6 +1326,7 @@ function showDraftStatus(text="Bozza salvata"){
 }
 
 function saveFormState(showStatus=false){
+  if(easyVapeRestoreInProgress)return;
   const data=formState();
   document.querySelectorAll('input,select,textarea,[contenteditable="true"]').forEach(el=>{
     if(!isDraftField(el)) return;
@@ -1349,10 +1338,12 @@ function saveFormState(showStatus=false){
   data.__updatedAt=new Date().toISOString();
   data.__format=2;
   store.set("formState",data);
+  store.set("activeAtomId",state.atomId ?? null);
   if(showStatus) showDraftStatus();
 }
 
 function scheduleUniversalDraftSave(){
+  if(easyVapeRestoreInProgress)return;
   clearTimeout(universalDraftTimer);
   universalDraftTimer=setTimeout(()=>saveFormState(true),400);
 }
@@ -2504,9 +2495,16 @@ if(type==="backup"){
   box.innerHTML=`<div class="card"><h2>Backup Easy Vape</h2><p>Salva e ripristina tutti i dati dell'app con un file compatibile con le future versioni.</p><button class="btn" onclick="downloadBackupFile()">📤 Backup completo</button><button class="btn secondary" onclick="document.getElementById('backupFileInput').click()">📥 Ripristina da file</button><button class="btn orange" onclick="repairHistoricalDataManually()">🛠 Ripara dati storici</button><input id="backupFileInput" type="file" accept=".json,application/json" style="display:none" onchange="importBackupFile(event)"><div id="backupMsg" class="msg"></div><p class="msg">Il backup include atomizzatori, coil, rigenerazioni, batterie, tank, letture puff, liquidi e impostazioni.</p></div><div class="card"><h2>Zona pericolosa</h2><button class="btn danger" onclick="resetAllData()">Elimina tutti i dati</button></div>`;
 }}
 function getBackupPayload(){
+  if(easyVapeRestoreInProgress)throw new Error("Ripristino in corso");
+  clearTimeout(universalDraftTimer);
+  // Fotografare i campi prima di esportare, anche con l'autosalvataggio in attesa.
+  autosaveVisiblePartials();
   return {
     app:"Easy Vape",
-    version:"5.1 Stable Rev.1",
+    version:"6.0",
+    build:EV6_BUILD,
+    draftSnapshotVersion:1,
+    activeAtomId:state.atomId ?? null,
     exportedAt:new Date().toISOString(),
     metrics:typeof dbMetrics==="function"?dbMetrics():{},
     integrity:store.get("lastIntegrityReport",{}),
@@ -2534,6 +2532,8 @@ function migrateBackup(payload){
       purchases:payload.purchases||[],
       partials:payload.partials||{},
       formState:payload.formState||{},
+      activeAtomId:payload.activeAtomId,
+      draftSnapshotVersion:payload.draftSnapshotVersion||0,
       auditEvents:payload.auditEvents||[],
       theme:payload.theme||"dark"
     };
@@ -2566,6 +2566,12 @@ function importBackupFile(event){
     try{
       const payload=JSON.parse(reader.result);
       const data=migrateBackup(payload);
+      data.partials=data.partials ?? {};data.formState=data.formState ?? {};
+      if(!Array.isArray(data.atoms) || !data.partials || typeof data.partials!=="object" || Array.isArray(data.partials) || !data.formState || typeof data.formState!=="object" || Array.isArray(data.formState))throw new Error("Struttura backup non valida");
+      // Tenere il blocco attivo fino al reload: pagehide/blur non devono
+      // esportare il vecchio DOM sopra il backup appena importato.
+      easyVapeRestoreInProgress=true;
+      clearTimeout(universalDraftTimer);
       store.set("atoms",data.atoms||[]);
       store.set("recipes",data.recipes||[]);
       store.set("liquidState",data.liquidState||{});
@@ -2573,6 +2579,10 @@ function importBackupFile(event){
       if(data.purchases) store.set("purchases",data.purchases);
       if(data.partials) store.set("partials",data.partials);
       if(data.formState) store.set("formState",data.formState);
+      const savedSelection=data.formState?.["id:atomSelect"]?.value ?? data.formState?.atomSelect;
+      const activeId=data.activeAtomId ?? savedSelection ?? data.atoms[0]?.id ?? null;
+      store.set("activeAtomId",activeId);
+      store.set("draftSnapshotVersion",data.draftSnapshotVersion||0);
       if(data.auditEvents) store.set("auditEvents",data.auditEvents);
       if(data.theme) localStorage.setItem("theme",data.theme);
       store.remove("historicalVapeDayMigration6006");
@@ -2582,6 +2592,7 @@ function importBackupFile(event){
       toast("Backup importato e riparato");
       setTimeout(()=>location.reload(),900);
     }catch(e){
+      easyVapeRestoreInProgress=false;
       alert("Backup non valido o non compatibile.");
     }
   };
@@ -2621,6 +2632,7 @@ function renderAll(){
   queueAllChartsToLatest();
 }
 function autosaveVisiblePartials(){
+  if(easyVapeRestoreInProgress)return;
   saveFormState();
   const a=currentAtom(); if(!a)return;
   const morning=parseInt(safeValue("puffMorning","0"))||0, morningDT=safeValue("puffMorningDT","");
@@ -2679,7 +2691,7 @@ document.addEventListener("visibilitychange",()=>{
    Funzioni realmente attive: gestione atom, flacone globale,
    grafici densi/ultimo dato/fullscreen, analisi, CSV, cache.
    ========================================================= */
-const EV6_BUILD="6023";
+const EV6_BUILD="6024";
 const ev6StoreKey="easyVape6Meta";
 
 function ev6Meta(){return store.get(ev6StoreKey,{atomEvents:[],trash:[],updated:[]})}
@@ -3203,3 +3215,28 @@ document.addEventListener("visibilitychange",()=>{
   new MutationObserver(records=>{records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)prepare(n);}));if(active&&!active.isConnected)close(false,false);}).observe(document.body,{childList:true,subtree:true});
   window.addEventListener('pagehide',()=>close(false,false));
 })();
+
+
+/* Build 6024: backup dei campi attuali, protezione importazione e recupero all'avvio. */
+function restoreStartupPartials(){
+  const saved=formState();
+  const selected=saved["id:atomSelect"]?.value ?? saved.atomSelect;
+  const preferred=store.get("activeAtomId",selected);
+  const list=atoms();
+  const a=list.find(x=>x.id===preferred)||list[0];
+  if(a)loadAtom(a.id);
+  // I backup nuovi riproducono anche i campi volutamente vuoti.
+  // Nei vecchi backup una bozza vuota non deve nascondere un parziale salvato.
+  const exact=store.get("draftSnapshotVersion",0)===1;
+  document.querySelectorAll('input,select,textarea,[contenteditable="true"]').forEach(el=>{
+    if(!isDraftField(el) || el.id==="atomSelect")return;
+    const key=draftFieldKey(el);
+    const value=Object.prototype.hasOwnProperty.call(saved,key)?saved[key]:saved[el.id];
+    if(value===undefined || value===null)return;
+    const raw=typeof value==="object"?value.value:value;
+    if(exact || (raw!=="" && raw!==undefined))applyDraftFieldValue(el,value);
+  });
+  updateDailyPuffTotal();updateRefillPreview();
+  // Consolidare i campi recuperati affinché renderAll non ripristini bozze vuote obsolete.
+  saveFormState(false);
+}
