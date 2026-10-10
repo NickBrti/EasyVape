@@ -814,3 +814,21 @@ input[id],select[id],textarea[id]{
   font-size:8px;
   white-space:nowrap;
 }
+
+/* Build 6023: tastierino grande adattato all'area sicura iPhone. */
+.ev-keypad-overlay[hidden]{display:none!important}
+.ev-keypad-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;justify-content:center;padding:12px 10px max(12px,env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
+body.ev-keypad-open{overflow:hidden}
+.ev-keypad{width:min(100%,480px);max-height:calc(100dvh - 24px);overflow:auto;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:0 -12px 60px rgba(0,0,0,.35)}
+.ev-keypad-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ev-keypad-head h2{font-size:18px;margin:0;line-height:1.3}
+.ev-keypad-head button{background:none;border:0;color:var(--muted);font-size:16px;min-height:44px;cursor:pointer}
+.ev-keypad-value{display:block;margin:12px 0 18px;padding:10px 12px;text-align:right;font-size:42px;line-height:1.3;min-height:76px;border-radius:14px;background:var(--card2);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ev-keypad-selected{box-shadow:inset 0 0 0 2px var(--green)}
+.ev-keypad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ev-keypad-grid button{min-height:70px;border-radius:16px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:34px;font-weight:600;touch-action:manipulation;cursor:pointer}
+.ev-keypad-grid button:active{background:var(--green2);color:white}
+.ev-keypad button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.ev-keypad-error{min-height:20px;margin:8px 0;color:var(--red);font-size:14px}
+.ev-keypad-done{width:100%;min-height:54px;border:0;border-radius:16px;background:var(--green);color:#022211;font-size:21px;font-weight:700;touch-action:manipulation;cursor:pointer}
+@media(max-height:620px){.ev-keypad-grid button{min-height:48px}.ev-keypad-value{font-size:30px;min-height:50px;margin:6px 0}.ev-keypad{padding:12px}.ev-keypad-error{margin:3px 0}.ev-keypad-done{min-height:44px}}

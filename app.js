@@ -2679,7 +2679,7 @@ document.addEventListener("visibilitychange",()=>{
    Funzioni realmente attive: gestione atom, flacone globale,
    grafici densi/ultimo dato/fullscreen, analisi, CSV, cache.
    ========================================================= */
-const EV6_BUILD="6022";
+const EV6_BUILD="6023";
 const ev6StoreKey="easyVape6Meta";
 
 function ev6Meta(){return store.get(ev6StoreKey,{atomEvents:[],trash:[],updated:[]})}
@@ -3123,3 +3123,83 @@ document.addEventListener("visibilitychange",()=>{
 });
 
 /* Build 6022: tutti i grafici si riaprono sull’ultimo valore dopo render, tab, resume e ridisegno */
+
+/* Build 6023: tastierino numerico grande; nessuna modifica allo schema dati. */
+(function installEasyVapeKeypad(){
+  const integerIds = /^(?:puffMorning|puffEvening|.*Puffs|purchaseQty)$/;
+  let active=null, buffer='', replaceOnDigit=true, returnFocus=null;
+  let suppressOpen=false;
+  const overlay=document.createElement('div');
+  overlay.className='ev-keypad-overlay'; overlay.hidden=true;
+  overlay.innerHTML=`<section class="ev-keypad" role="dialog" aria-modal="true" aria-labelledby="ev-keypad-label">
+    <div class="ev-keypad-head"><h2 id="ev-keypad-label">Inserisci valore</h2><button type="button" data-key="cancel">Annulla</button></div>
+    <output class="ev-keypad-value" aria-live="polite">0</output>
+    <div class="ev-keypad-grid">${['1','2','3','4','5','6','7','8','9',',','0','delete'].map(k=>`<button type="button" data-key="${k}"${k==='delete'?' aria-label="Cancella ultima cifra"':''}>${k==='delete'?'⌫':k}</button>`).join('')}</div>
+    <p class="ev-keypad-error" role="alert"></p>
+    <button type="button" class="ev-keypad-done" data-key="done">Fine</button>
+  </section>`;
+  document.body.appendChild(overlay);
+  const value=overlay.querySelector('output'), error=overlay.querySelector('.ev-keypad-error');
+  const comma=overlay.querySelector('[data-key=","]');
+  function numeric(el){return el instanceof HTMLInputElement && !el.disabled && !el.readOnly && (el.type==='number'||['buildInner','buildWraps'].includes(el.id));}
+  function decimal(el){return !integerIds.test(el.id);}
+  function label(el){return el.labels?.[0]?.textContent || el.parentElement?.querySelector('label')?.textContent || el.placeholder || 'Inserisci valore';}
+  function show(){value.textContent=buffer.replace('.',',')||'0';value.classList.toggle('ev-keypad-selected',replaceOnDigit);error.textContent='';}
+  function open(el){
+    if(suppressOpen || !numeric(el))return;
+    if(active===el)return;
+    if(active)close(false,false);
+    returnFocus=el;active=el;buffer=el.value.trim();
+    // I due campi testuali storici ammettevano anche l'unità mm.
+    if(el.id==='buildInner')buffer=buffer.replace(/\s*mm\s*$/i,'').replace(',','.');
+    replaceOnDigit=true;
+    overlay.querySelector('h2').textContent=label(el);
+    comma.disabled=!decimal(el);comma.style.visibility=decimal(el)?'visible':'hidden';
+    document.activeElement?.blur();
+    overlay.hidden=false;document.body.classList.add('ev-keypad-open');show();
+    overlay.querySelector('[data-key="1"]').focus({preventScroll:true});
+  }
+  function close(commit,focus=true){
+    const field=active;if(!field)return false;
+    if(commit){
+      const normalized=buffer.endsWith('.')?buffer.slice(0,-1):buffer;
+      if(normalized!=='' && (!Number.isFinite(Number(normalized)) || Number(normalized)<0 || (!decimal(field)&&!Number.isInteger(Number(normalized))))){error.textContent='Inserisci un numero valido.';return false;}
+      if(normalized!=='' && ((field.hasAttribute('min') && Number(normalized)<Number(field.min)) || (field.hasAttribute('max') && Number(normalized)>Number(field.max)))){error.textContent='Il valore supera i limiti di questo campo.';return false;}
+      if(field.isConnected && field.value!==normalized){field.value=normalized;field.dispatchEvent(new Event('input',{bubbles:true}));field.dispatchEvent(new Event('change',{bubbles:true}));}
+      if(typeof saveFormState==='function')saveFormState(false);
+    }
+    active=null;overlay.hidden=true;document.body.classList.remove('ev-keypad-open');
+    if(focus && returnFocus?.isConnected){suppressOpen=true;returnFocus.focus({preventScroll:true});returnFocus.blur();suppressOpen=false;}
+    return true;
+  }
+  function key(k){
+    if(!active)return;
+    if(k==='done'){close(true);return;}
+    if(k==='cancel'){close(false);return;}
+    if(k==='delete'){buffer=replaceOnDigit?'':buffer.slice(0,-1);replaceOnDigit=false;show();return;}
+    if(k===','||k==='.'){if(!decimal(active))return;if(replaceOnDigit)buffer='';if(!buffer.includes('.'))buffer=(buffer||'0')+'.';replaceOnDigit=false;show();return;}
+    if(/^\d$/.test(k)){if(replaceOnDigit)buffer='';if(buffer.length<24)buffer=(buffer==='0'?k:buffer+k);replaceOnDigit=false;show();}
+  }
+  document.addEventListener('pointerdown',e=>{if(numeric(e.target)){e.preventDefault();open(e.target);}},true);
+  document.addEventListener('click',e=>{if(numeric(e.target)){e.preventDefault();open(e.target);}},true);
+  document.addEventListener('focusin',e=>{if(numeric(e.target))open(e.target);},true);
+  overlay.addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(b&&!b.disabled)key(b.dataset.key);else if(e.target===overlay)close(false);});
+  document.addEventListener('keydown',e=>{
+    if(!active)return;
+    if(e.key==='Tab'){
+      const buttons=[...overlay.querySelectorAll('button')].filter(b=>!b.disabled);
+      const i=buttons.indexOf(document.activeElement);e.preventDefault();buttons[(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length].focus();return;
+    }
+    if(/^\d$/.test(e.key)||[',','.','Backspace','Delete','Enter','Escape'].includes(e.key)){
+      e.preventDefault();key(({Backspace:'delete',Delete:'delete',Enter:'done',Escape:'cancel'})[e.key]||e.key);
+    }
+  },true);
+  function prepare(root){
+    const inputs=root instanceof HTMLInputElement?[root]:[...root.querySelectorAll('input')];
+    inputs.filter(numeric).forEach(el=>{el.setAttribute('inputmode','none');el.setAttribute('aria-haspopup','dialog');});
+    if(active&&!active.isConnected)close(false,false);
+  }
+  prepare(document);
+  new MutationObserver(records=>{records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)prepare(n);}));if(active&&!active.isConnected)close(false,false);}).observe(document.body,{childList:true,subtree:true});
+  window.addEventListener('pagehide',()=>close(false,false));
+})();
